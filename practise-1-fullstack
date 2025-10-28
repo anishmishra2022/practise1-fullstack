@@ -1,0 +1,23 @@
+const express = require('express');
+const cors = require('cors'); // allows React (different port) to connect
+const app = express();
+
+// Middleware
+app.use(cors());
+
+// Dummy product data
+const products = [
+  { id: 1, name: 'Laptop', price: 75000 },
+  { id: 2, name: 'Smartphone', price: 40000 },
+  { id: 3, name: 'Headphones', price: 3000 },
+  { id: 4, name: 'Keyboard', price: 1500 },
+];
+
+// GET route - send product list
+app.get('/products', (req, res) => {
+  res.json(products);
+});
+
+// Start server
+const PORT = 5000;
+app.listen(PORT, () => console.log(`✅ Server running on http://localhost:${PORT}`));
